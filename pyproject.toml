@@ -1,0 +1,9 @@
+[project]
+name = "mod-proj2"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "open-atmos-jupyter-utils>=1.5.2",
+    "pympdata>=1.7.3",
+]
