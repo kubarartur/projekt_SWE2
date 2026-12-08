@@ -23,7 +23,8 @@ class ShallowWaterEquationsSolver():
         self.H0 = params["H_0"]
         self.eps = params["eps"]
 
-        self.g_dt_over_dx = params["g"]*params["dt"]/params["cell_size"]
+        self.dt_over_dx = params["dt"]/params["cell_size"]
+        self.g_dt_over_dx = params["g"]*self.dt_over_dx
 
         fluid_height = pmpd.ScalarField(h_initial, **kwargs)
         self.advector = pmpd.VectorField((
@@ -57,7 +58,7 @@ class ShallowWaterEquationsSolver():
 
         velocity_at_cell_boundaries = (np.roll(velocity, -1) + velocity)/2
 
-        self.u[1:-1] = self.velocity_at_cell_boundaries[:1]
+        self.u[1:-1] = self.dt_over_dx*self.velocity_at_cell_boundaries[:1]
         self.u[0] = 0
         self.u[-1] = 0
 
