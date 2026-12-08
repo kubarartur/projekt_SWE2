@@ -8,8 +8,7 @@ class ShallowWaterEquationsSolver():
                  h_initial: np.array,
                  options: pmpd.Options,
                  u_initial: np.array,
-                 params: dict,
-                 ):
+                 params: dict):
 
         grid_shape = h_initial.shape
         stepper = pmpd.Stepper(options=options, grid=grid_shape)
