@@ -1,0 +1,25 @@
+name: Wygeneruj sprawozdanie
+
+on: push
+
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.6"
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          tinytex: true
+      - name: env setup
+        run: pip install --break-system-packages .
+      - name: generate report
+        run: quarto render main.ipynb --execute --to pdf
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: main-pdf
+          path: main.pdf
+          if-no-files-found: error
