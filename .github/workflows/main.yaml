@@ -20,9 +20,9 @@ jobs:
           python - <<'EOF'
           import nbformat
 
-          nb = nbformat.read(main.ipynb, as_version=nbformat.NO_CONVERT)
+          nb = nbformat.read("main.ipynb", as_version=nbformat.NO_CONVERT)
           nb.metadata.pop("kernelspec", None)
-          nbformat.write(nb, main.ipynb)
+          nbformat.write(nb, "main.ipynb")
           EOF
       - name: generate report
         run: quarto render main.ipynb --execute --to pdf
