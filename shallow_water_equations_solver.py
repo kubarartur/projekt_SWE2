@@ -75,3 +75,5 @@ class ShallowWaterEquationsSolver():
         self._forwardEulerMomentumHalfDt()
 
         return self.h
+
+#foobar
